@@ -33,7 +33,9 @@ CNAME                 — www.peterhang.se
 - `projects/index.html`: 7 kort i ordningen Tidningssimulator, Kommungranskaren
   [Intern], Kommunkoll [Intern], Press or Perish, Simaja, Cold Zero, Logopedia
   Rush [Prototyp] (verktyg först, spelen sist i kvalitetsordning) med "Uppdaterad X sedan" hämtat klient-side från
-  `api.github.com/repos/{repo}` — applikationen har inga nycklar.
+  `api.github.com/users/peterhangse/repos` — ett anrop för alla kort, sparat en
+  timme i localStorage (`projekt-uppdaterade`). Inga nycklar. Privata repon och
+  repon hos andra får ingen stämpel.
 - Kontaktformulär → **FormSubmit** (`formsubmit.co/...`), redirect till
   `thanks.html`. Inga DB-uppgifter.
 

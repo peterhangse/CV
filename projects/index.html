@@ -308,15 +308,30 @@ const projects = [
 ];
 
 // ── GitHub API ──
-async function fetchLastUpdated(repo) {
-    if (!repo) return null;
+// Ett anrop för alla repon, sparat i en timme. GitHub tillåter 60 anrop i timmen utan inloggning,
+// och ett anrop per projekt räckte bara till 15 sidvisningar för alla som delar nät.
+const UPDATED_KEY = 'projekt-uppdaterade';
+const UPDATED_MAX_AGE = 60 * 60 * 1000;
+
+async function fetchLastUpdated() {
     try {
-        const res = await fetch(`https://api.github.com/repos/${repo}`);
-        if (!res.ok) return null;
-        const data = await res.json();
-        return data.pushed_at;
+        const saved = JSON.parse(localStorage.getItem(UPDATED_KEY));
+        if (saved && Date.now() - saved.fetched < UPDATED_MAX_AGE) return saved.pushedAt;
     } catch {
-        return null;
+        // Trasigt eller spärrat minne i webbläsaren: hämta på nytt
+    }
+    try {
+        const res = await fetch('https://api.github.com/users/peterhangse/repos?per_page=100');
+        if (!res.ok) return {};
+        const pushedAt = Object.fromEntries((await res.json()).map((repo) => [repo.full_name.toLowerCase(), repo.pushed_at]));
+        try {
+            localStorage.setItem(UPDATED_KEY, JSON.stringify({ fetched: Date.now(), pushedAt }));
+        } catch {
+            // Går det inte att spara hämtas de igen nästa gång
+        }
+        return pushedAt;
+    } catch {
+        return {};
     }
 }
 
@@ -389,14 +404,10 @@ function renderProjects() {
     });
 
     // 2. Hydrate timestamps in background (fire-and-forget)
-    projects.forEach((project) => {
-        if (!project.githubRepo) return;
-        fetchLastUpdated(project.githubRepo).then((pushed_at) => {
-            const text = timeAgo(pushed_at);
-            if (text) {
-                const el = document.getElementById(`updated-${project.id}`);
-                if (el) el.textContent = text;
-            }
+    fetchLastUpdated().then((pushedAt) => {
+        projects.forEach((project) => {
+            const text = project.githubRepo && timeAgo(pushedAt[project.githubRepo.toLowerCase()]);
+            if (text) document.getElementById(`updated-${project.id}`).textContent = text;
         });
     });
 }
