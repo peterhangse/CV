@@ -9,7 +9,7 @@ via GitHub Pages (CNAME).
 - **Ren vanilla HTML + CSS + JS.** Inget ramverk, ingen package.json, ingen
   build, ingen runtime. Statisk hosting räcker.
 - Delade resurser: `styles.css` + `script.js`. Projektsidan `projects/index.html`
-  är en enda 408-rads fil med inline-stil + inline-JS (projekt-korten renderas ur
+  är en enda fil med inline-stil + inline-JS (projekt-korten renderas ur
   en hårdkodad `const projects = [...]`).
 
 ## Struktur
@@ -19,7 +19,7 @@ index.html            — CV-sidan (header, Om mig, Erfarenhet, artiklar, kompet
                         egenutvecklat, kontakt)
 styles.css, script.js  — delad styling + drag&drop/kontakt-/parallax-logik
 mitt-namn.jpg         — porträtt
-projects/index.html   — "Mina projekt"-showcase (8 kort, hårdkodat JS-array)
+projects/index.html   — "Mina projekt": 8 kort i två grupper (hårdkodat JS-array)
 projects/assets/thumbnails/ — skärmbilder, 1280 × 720
 rattstavare.html, kommunprotokoll.html, postlistebot.html, thanks.html — undersidor
 CNAME                 — www.peterhang.se
@@ -28,14 +28,18 @@ CNAME                 — www.peterhang.se
 ## Funktioner & data
 
 - Sektioner: Om mig, Erfarenhet (Sjöbo kommun / BLT / Gota Media / SVT Morgonstudion),
-  Publicerade artiklar (externa länkar), Kompetenser, Egenutvecklat + "Se alla
-  mina projekt".
+  Publicerade artiklar (externa länkar), Kompetenser, Egenutvecklat med
+  knappar till "Mina verktyg och appar" och "Mina spel".
 - Egenutvecklat har överst en stor ruta med bild som länkar direkt till spelet
   Vilket parti? (`.program-featured` i `styles.css`).
-- `projects/index.html`: 8 kort i ordningen Vilket parti?, Tidningssimulator, Kommungranskaren
-  [Intern], Kommunkoll [Intern], Press or Perish, Simaja, Cold Zero, Logopedia
-  Rush [Prototyp] (Vilket parti? överst, sedan verktyg och sist spelen i kvalitetsordning) med "Uppdaterad X sedan" hämtat klient-side från
-  `api.github.com/repos/{repo}` — applikationen har inga nycklar.
+- `projects/index.html` har två grupper med var sin adress: `projects/#verktyg`
+  (förvald) och `projects/#spel`. Kortets fält `group` styr var det hamnar och
+  ordningen i arrayen styr ordningen på sidan. Grupperna definieras i `groups`.
+  - Verktyg och appar: Tidningssimulator, Kommungranskaren [Intern], Kommunkoll
+    [Intern], Simaja.
+  - Spel: Vilket parti?, Press or Perish, Cold Zero, Logopedia Rush [Prototyp].
+- "Uppdaterad X sedan" hämtas klientside från `api.github.com/repos/{repo}`.
+  Sajten har inga nycklar.
 - Kontaktformulär → **FormSubmit** (`formsubmit.co/...`), redirect till
   `thanks.html`. Inga DB-uppgifter.
 

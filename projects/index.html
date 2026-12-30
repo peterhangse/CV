@@ -63,22 +63,46 @@
             margin: 0 auto;
         }
 
+        /* ── Group tabs ── */
+        .group-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 16px 0 18px;
+        }
+        .group-tabs a {
+            padding: 11px 22px;
+            border-radius: 999px;
+            border: 2px solid #dfe2ee;
+            background: var(--card);
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            transition: border-color var(--transition);
+        }
+        .group-tabs a:hover { border-color: var(--accent); }
+        .group-tabs a[aria-current] {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+        }
+
         /* ── Grid ── */
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(2, 1fr);
             gap: 24px;
-            max-width: 1200px;
+            max-width: 960px;
             margin: 0 auto;
             padding: 32px 24px 48px;
         }
 
-        @media (max-width: 960px) {
-            .projects-grid { grid-template-columns: repeat(2, 1fr); }
-        }
         @media (max-width: 580px) {
             .projects-grid { grid-template-columns: 1fr; }
             .projects-header h1 { font-size: 1.6rem; }
+            .projects-header { padding: 12px 0 0; }
+            .projects-grid { padding: 24px 0 40px; }
+            .group-tabs a { padding: 11px 18px; }
         }
 
         /* ── Card ── */
@@ -225,7 +249,11 @@
             Tillbaka till CV
         </a>
         <h1>Mina projekt</h1>
-        <p>Ett urval appar och verktyg jag har byggt — från spel till AI-drivna granskningsverktyg.</p>
+        <nav class="group-tabs" aria-label="Projektgrupper">
+            <a href="#verktyg">Verktyg och appar</a>
+            <a href="#spel">Spel</a>
+        </nav>
+        <p id="group-intro"></p>
     </div>
 
     <div class="projects-grid" id="projects-grid">
@@ -237,10 +265,17 @@
     </div>
 
 <script>
-// ── Project data ──
+// ── Groups: each has its own address (#verktyg, #spel). The first one is the default. ──
+const groups = {
+    verktyg: { title: "Verktyg och appar", intro: "För journalistik, skola och fritid." },
+    spel: { title: "Spel", intro: "Spelas direkt i webbläsaren." }
+};
+
+// ── Project data (group decides which page the card is on) ──
 const projects = [
     {
         id: "vilketparti",
+        group: "spel",
         name: "Vilket parti?",
         description: "Känner du igen dina folkvalda? Gissa partiet på riksdagsledamöter och politiker från alla regioner och kommuner. Sex spelformer.",
         stack: ["JavaScript", "HTML/CSS", "Firebase"],
@@ -250,6 +285,7 @@ const projects = [
     },
     {
         id: "tidningssimulator",
+        group: "verktyg",
         name: "Tidningssimulator",
         description: "Interaktiv förstasidebyggare för skolworkshops. Elever drar och släpper artiklar för att bygga en tidningsettan.",
         stack: ["Python", "Flask", "Firebase"],
@@ -259,6 +295,7 @@ const projects = [
     },
     {
         id: "kommungranskaren",
+        group: "verktyg",
         name: "Kommungranskaren",
         description: "AI-drivet granskningsverktyg för kommunal ekonomi. Analyserar transaktioner, hittar röda flaggor och genererar offentlighetsbegäranden.",
         stack: ["Python", "Streamlit", "Claude API"],
@@ -269,6 +306,7 @@ const projects = [
     },
     {
         id: "kommunkoll",
+        group: "verktyg",
         name: "Kommunkoll",
         description: "Bevakar och samlar kommunala protokoll från flera Blekingekommuner. E-postprenumeration och automatisk skrapning.",
         stack: ["Python", "Streamlit", "Cloud Run"],
@@ -279,6 +317,7 @@ const projects = [
     },
     {
         id: "press-or-perish",
+        group: "spel",
         name: "Press or Perish",
         description: "Journalistsimulering i roguelike-format. 1970-talets Sverige, pixelgrafik och svåra etiska val på en liten lokaltidning.",
         stack: ["JavaScript", "HTML/CSS", "Firebase"],
@@ -288,6 +327,7 @@ const projects = [
     },
     {
         id: "simaja",
+        group: "verktyg",
         name: "Simaja",
         description: "Companion-app för The Sims-spelare. Håll koll på dina Sims, världar, familjeträd och dagboksinlägg.",
         stack: ["Vue 3", "Tailwind", "Firebase", "Pinia"],
@@ -297,6 +337,7 @@ const projects = [
     },
     {
         id: "cold-zero",
+        group: "spel",
         name: "Cold Zero",
         description: "Precisionsskyttespel i webbläsaren med realistisk ballistiksimulering. Justera sikte, läs vinden, ta skottet.",
         stack: ["JavaScript", "PWA", "Firebase"],
@@ -306,6 +347,7 @@ const projects = [
     },
     {
         id: "logopedia",
+        group: "spel",
         name: "Logopedia Rush",
         description: "Tidshanteringsspel för logopedkliniker. Patienter anländer, du tilldelar övningar och jagar poäng mot klockan.",
         stack: ["JavaScript", "HTML/CSS", "Firebase"],
@@ -356,9 +398,20 @@ const arrowSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 // ── Render instantly, hydrate timestamps in background ──
 function renderProjects() {
     const grid = document.getElementById('projects-grid');
+    const hash = location.hash.slice(1);
+    const group = Object.hasOwn(groups, hash) ? hash : Object.keys(groups)[0];
+    const visible = projects.filter((project) => project.group === group);
 
-    // 1. Render all cards immediately — no waiting for API
-    projects.forEach((project) => {
+    document.title = `${groups[group].title} — Peter Hang`;
+    document.getElementById('group-intro').textContent = groups[group].intro;
+    document.querySelectorAll('.group-tabs a').forEach((tab) => {
+        if (tab.hash === `#${group}`) tab.setAttribute('aria-current', 'page');
+        else tab.removeAttribute('aria-current');
+    });
+    grid.replaceChildren();
+
+    // 1. Render the group's cards immediately — no waiting for API
+    visible.forEach((project) => {
         const card = document.createElement(project.liveUrl ? 'a' : 'div');
         card.className = 'card';
         card.id = `card-${project.id}`;
@@ -398,7 +451,7 @@ function renderProjects() {
     });
 
     // 2. Hydrate timestamps in background (fire-and-forget)
-    projects.forEach((project) => {
+    visible.forEach((project) => {
         if (!project.githubRepo) return;
         fetchLastUpdated(project.githubRepo).then((pushed_at) => {
             const text = timeAgo(pushed_at);
@@ -411,6 +464,7 @@ function renderProjects() {
 }
 
 document.addEventListener('DOMContentLoaded', renderProjects);
+window.addEventListener('hashchange', renderProjects);
 </script>
 
 </body>
