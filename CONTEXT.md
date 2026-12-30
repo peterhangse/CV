@@ -20,7 +20,7 @@ index.html            — CV-sidan (header, Om mig, Erfarenhet, artiklar, kompet
 styles.css, script.js  — delad styling + drag&drop/kontakt-/parallax-logik
 mitt-namn.jpg         — porträtt
 projects/index.html   — "Mina projekt": 8 kort i två grupper (hårdkodat JS-array)
-projects/assets/thumbnails/ — skärmbilder, 1280 × 720
+projects/assets/thumbnails/ — skärmbilder i 16:9, helst 1280 × 720
 rattstavare.html, kommunprotokoll.html, postlistebot.html, thanks.html — undersidor
 CNAME                 — www.peterhang.se
 ```
