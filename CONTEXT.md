@@ -19,8 +19,8 @@ index.html            — CV-sidan (header, Om mig, Erfarenhet, artiklar, kompet
                         egenutvecklat, kontakt)
 styles.css, script.js  — delad styling + drag&drop/kontakt-/parallax-logik
 mitt-namn.jpg         — porträtt
-projects/index.html   — "Mina projekt"-showcase (7 kort, hårdkodat JS-array)
-projects/assets/thumbnails/*.jpg — skärmbilder
+projects/index.html   — "Mina projekt"-showcase (8 kort, hårdkodat JS-array)
+projects/assets/thumbnails/ — skärmbilder, 1280 × 720
 rattstavare.html, kommunprotokoll.html, postlistebot.html, thanks.html — undersidor
 CNAME                 — www.peterhang.se
 ```
@@ -30,9 +30,11 @@ CNAME                 — www.peterhang.se
 - Sektioner: Om mig, Erfarenhet (Sjöbo kommun / BLT / Gota Media / SVT Morgonstudion),
   Publicerade artiklar (externa länkar), Kompetenser, Egenutvecklat + "Se alla
   mina projekt".
-- `projects/index.html`: 7 kort i ordningen Tidningssimulator, Kommungranskaren
+- Egenutvecklat har överst en stor ruta med bild som länkar direkt till spelet
+  Vilket parti? (`.program-featured` i `styles.css`).
+- `projects/index.html`: 8 kort i ordningen Vilket parti?, Tidningssimulator, Kommungranskaren
   [Intern], Kommunkoll [Intern], Press or Perish, Simaja, Cold Zero, Logopedia
-  Rush [Prototyp] (verktyg först, spelen sist i kvalitetsordning) med "Uppdaterad X sedan" hämtat klient-side från
+  Rush [Prototyp] (Vilket parti? överst, sedan verktyg och sist spelen i kvalitetsordning) med "Uppdaterad X sedan" hämtat klient-side från
   `api.github.com/repos/{repo}` — applikationen har inga nycklar.
 - Kontaktformulär → **FormSubmit** (`formsubmit.co/...`), redirect till
   `thanks.html`. Inga DB-uppgifter.
